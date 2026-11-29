@@ -66,6 +66,34 @@ section.work{padding:16vh 4vw 10vh;position:relative}
 footer{border-top:1px solid var(--line);padding:34px 4vw 44px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 footer b{color:var(--accent);font-weight:500}
 html.has-motion [data-reveal]{visibility:hidden}
+
+.rows{border-top:1px solid var(--line)}
+.row-s{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:26px 6px;border-bottom:1px solid var(--line)}
+.row-s h3{font-family:var(--disp);font-weight:700;font-size:clamp(22px,3vw,38px);letter-spacing:-.015em}
+.row-s span{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:right}
+.row-s:hover h3{color:var(--accent)}
+.strip{margin:10vh 0 0;border:1px solid var(--line);border-radius:18px;padding:38px 34px;background:rgba(216,255,61,.05)}
+.strip h3{font-family:var(--disp);font-weight:700;font-size:clamp(24px,3.4vw,42px);letter-spacing:-.02em;line-height:1.15}
+.strip h3 em{font-style:normal;color:var(--accent)}
+.strip p{color:var(--muted);margin-top:12px;font-size:15px;line-height:1.65;max-width:62ch}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{border:1px solid var(--line);border-radius:14px;padding:24px 22px;background:rgba(11,11,12,.55)}
+.step .n{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.18em}
+.step h4{font-family:var(--disp);font-size:19px;font-weight:700;margin:12px 0 8px}
+.step p{color:var(--muted);font-size:13px;line-height:1.6}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:760px){.prices{grid-template-columns:1fr}}
+.price{border:1px solid var(--line);border-radius:16px;padding:30px 26px;background:rgba(11,11,12,.55)}
+.price.hot{border-color:var(--accent)}
+.price .amt{font-family:var(--disp);font-weight:700;font-size:40px;letter-spacing:-.02em}
+.price .amt small{font-size:14px;color:var(--muted);font-family:var(--mono);letter-spacing:.1em}
+.price h4{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.price p{color:var(--muted);font-size:13.5px;line-height:1.65;margin-top:10px}
+.big-cta{padding:14vh 4vw;text-align:left}
+.big-cta h2{font-family:var(--disp);font-weight:700;font-size:clamp(36px,6.4vw,84px);letter-spacing:-.025em;line-height:1.02}
+.big-cta h2 em{font-style:normal;color:var(--accent)}
 </style>
 </head>
 <body>
@@ -75,7 +103,7 @@ html.has-motion [data-reveal]{visibility:hidden}
 
 <header>
   <a class="logo" href="#">Mind<em>Curator</em></a>
-  <nav><a href="#work">Work</a><a href="#work">Studio</a><a href="#work" data-magnetic>Start a project ↗</a></nav>
+  <nav><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#contact" data-magnetic>Start a project ↗</a></nav>
 </header>
 
 <div class="wrap">
@@ -88,44 +116,106 @@ html.has-motion [data-reveal]{visibility:hidden}
     <p class="sub" data-reveal="fade-up">A web design studio for businesses that refuse to look ordinary. Every site is engineered — WebGL, motion and story — not assembled from a template.</p>
     <div class="cta" data-reveal="fade-up">
       <a class="btn solid" href="#work" data-magnetic>See the work</a>
-      <a class="btn" href="#work" data-magnetic>Start a project</a>
+      <a class="btn" href="#contact" data-magnetic>Start a project</a>
     </div>
     <div class="meta"><b>WebGL · Motion · 3D</b><br>Est. 2026<br>Scroll ↓</div>
   </section>
 
+
+  <section class="work" id="services" style="padding-top:12vh">
+    <div class="sec-head">
+      <span class="lbl">01 — Services</span>
+      <h2 data-reveal="fade-up">What we build</h2>
+    </div>
+    <div class="rows" data-reveal-group>
+      <div class="row-s" data-reveal-item><h3>Landing pages</h3><span>One page · one job · enquiries</span></div>
+      <div class="row-s" data-reveal-item><h3>Portfolio sites</h3><span>Your work, shown like a film</span></div>
+      <div class="row-s" data-reveal-item><h3>Full business sites</h3><span>Complete presence · every page checked</span></div>
+      <div class="row-s" data-reveal-item><h3>Interactive sites</h3><span>WebGL · motion · 3D engines</span></div>
+      <div class="row-s" data-reveal-item><h3>Consulting</h3><span>Design &amp; web advice, direct</span></div>
+    </div>
+    <p style="font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:18px" data-reveal="fade-up">Every build responsive — phone first, desktop full</p>
+    <div class="strip" data-reveal="fade-up">
+      <h3>Free sample first. <em>Nothing upfront.</em></h3>
+      <p>We build your homepage sample before you pay anything. You pay only after you receive it and love it. No price games in the pitch — the work speaks first.</p>
+    </div>
+  </section>
+
   <section class="work" id="work">
     <div class="sec-head">
-      <span class="lbl">01 — Selected work</span>
+      <span class="lbl">02 — Selected work</span>
       <h2 data-reveal="fade-up">Recent builds</h2>
     </div>
     <div class="tiles" data-reveal-group>
-      <a class="tile" href="#work" data-reveal-item data-cursor-label="View">
+      <a class="tile" href="https://citypaws-grooming.pages.dev/" target="_blank" rel="noopener" data-reveal-item data-cursor-label="Open">
         <span class="arr">↗</span>
-        <div><div class="num">01</div><h3>MindCurator Prestige</h3><p>Our own studio flagship — a pinned-scroll cinematic site with film crossfades per service.</p></div>
-        <div class="tags">Studio site · Scroll cinema</div>
+        <div><div class="num">01</div><h3>CityPaws Grooming</h3><p>Pet grooming business site — warm, playful, built to bring bookings.</p></div>
+        <div class="tags">Pet grooming · Business site</div>
       </a>
-      <a class="tile" href="#work" data-reveal-item data-cursor-label="View">
+      <a class="tile" href="https://velmara-fashion.pages.dev/" target="_blank" rel="noopener" data-reveal-item data-cursor-label="Open">
         <span class="arr">↗</span>
-        <div><div class="num">02</div><h3>Iris Tattoos, Sainikpuri</h3><p>Tattoo studio site with a WebGL fluid-veil hero — brush the grey away to reveal colour.</p></div>
-        <div class="tags">WebGL veil · Interactive hero</div>
+        <div><div class="num">02</div><h3>VELMARA</h3><p>Fashion label site — editorial layouts with a luxury pace.</p></div>
+        <div class="tags">Fashion · Editorial</div>
       </a>
-      <a class="tile" href="#work" data-reveal-item data-cursor-label="View">
+      <a class="tile" href="https://elite-image-barber-lounge.pages.dev/" target="_blank" rel="noopener" data-reveal-item data-cursor-label="Open">
         <span class="arr">↗</span>
-        <div><div class="num">03</div><h3>A1 Fitness, ECIL</h3><p>A gym site built as integrated compositions — the athlete crosses the headline itself.</p></div>
-        <div class="tags">Asset-first · Motion system</div>
+        <div><div class="num">03</div><h3>Elite Image Barber Lounge</h3><p>Barbershop site for Burlington, USA — clean, sharp, phone-first.</p></div>
+        <div class="tags">Barbershop · USA client</div>
       </a>
-      <a class="tile" href="#work" data-reveal-item data-cursor-label="View">
+      <a class="tile" href="https://bakes-by-billie.pages.dev/" target="_blank" rel="noopener" data-reveal-item data-cursor-label="Open">
         <span class="arr">↗</span>
-        <div><div class="num">04</div><h3>Men of Honor, Florida</h3><p>Barbershop site for DeLand, USA — editorial layout, Lenis + GSAP throughout.</p></div>
-        <div class="tags">Editorial · International client</div>
+        <div><div class="num">04</div><h3>Bakes by Billie</h3><p>Bakery sample homepage — built free, before any payment, like every sample we make.</p></div>
+        <div class="tags">Bakery · Free sample</div>
       </a>
+    </div>
+    <p style="margin-top:26px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase" data-reveal="fade-up"><a href="https://mindcurator-projects-demos.pages.dev/" target="_blank" rel="noopener" style="color:var(--accent)">Full project library — incl. Café Breizh ↗</a></p>
+  </div>
+  </section>
+
+
+  <section class="work" id="process">
+    <div class="sec-head">
+      <span class="lbl">03 — Process</span>
+      <h2 data-reveal="fade-up">How it runs</h2>
+    </div>
+    <div class="steps" data-reveal-group>
+      <div class="step" data-reveal-item><div class="n">STEP 1</div><h4>Understand</h4><p>We learn your business first — what you sell, who you serve, what the site must do.</p></div>
+      <div class="step" data-reveal-item><div class="n">STEP 2</div><h4>Free sample</h4><p>Your homepage, built as a sample. Free. You see the real thing before any money moves.</p></div>
+      <div class="step" data-reveal-item><div class="n">STEP 3</div><h4>Quote + agreement</h4><p>A written quote and a simple agreement. Everything in writing, nothing vague.</p></div>
+      <div class="step" data-reveal-item><div class="n">STEP 4</div><h4>Build</h4><p>The full site, built properly — every page checked, phone and desktop.</p></div>
+      <div class="step" data-reveal-item><div class="n">STEP 5</div><h4>Approval</h4><p>You review it with 2 revision rounds included, until it is right.</p></div>
+      <div class="step" data-reveal-item><div class="n">STEP 6</div><h4>Invoice + go-live</h4><p>Invoice raised, site goes live. India: UPI / bank transfer. International: Wise.</p></div>
+      <div class="step" data-reveal-item><div class="n">STEP 7</div><h4>Handover</h4><p>Files, access and domain — in your name. Optional monthly care covers edits, maintenance, SEO and hosting.</p></div>
+      <div class="step" data-reveal-item><div class="n">DIRECT?</div><h4>Skip the paperwork</h4><p>Prefer simple? Talk directly, we design it, and transfer it straight to you.</p></div>
+    </div>
+  </section>
+
+  <section class="work" id="pricing" style="padding-top:4vh">
+    <div class="sec-head">
+      <span class="lbl">04 — Pricing</span>
+      <h2 data-reveal="fade-up">Clear, in the open</h2>
+    </div>
+    <div class="prices" data-reveal-group>
+      <div class="price" data-reveal-item><h4>Starter</h4><div class="amt">₹10,000</div><p>Landing page or a compact site that gets your business online properly. International: from $249.</p></div>
+      <div class="price hot" data-reveal-item><h4>Business</h4><div class="amt">₹15,000</div><p>Full business website — the complete presence, every page designed and checked.</p></div>
+      <div class="price" data-reveal-item><h4>Signature</h4><div class="amt">₹22,000</div><p>Interactive and cinematic builds — WebGL, motion systems, the full engine treatment.</p></div>
+    </div>
+    <p style="font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:20px" data-reveal="fade-up">Bigger work quoted above these — in writing, before we start</p>
+  </section>
+
+  <section class="big-cta" id="contact">
+    <p class="tag" style="font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:24px" data-reveal="fade-up">05 — Start</p>
+    <h2 data-reveal="fade-up">Your sample is<br><em>free.</em> Ask for it.</h2>
+    <div class="cta" style="display:flex;gap:16px;margin-top:36px;flex-wrap:wrap" data-reveal="fade-up">
+      <a class="btn solid" href="mailto:themindcuratorstudio@gmail.com" data-magnetic>themindcuratorstudio@gmail.com</a>
+      <a class="btn" href="https://mindcurator-projects-demos.pages.dev/" target="_blank" rel="noopener" data-magnetic>See all projects ↗</a>
     </div>
   </section>
 
   <footer>
-    <span><b>Sample</b> — hero + work only</span>
-    <span>Full site on approval</span>
-    <span>© 2026 MindCurator Studio</span>
+    <span><b>Mind Curator Studio</b> — Hyderabad, India</span>
+    <span>Instagram @themindcurator_studio</span>
+    <span>© 2026 Mind Curator Studio</span>
   </footer>
 </div>
 
