@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindCurator Studio — Websites that feel like films</title>
+<meta name="description" content="MindCurator Studio, Hyderabad. We build websites that feel like films.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0B0C; --ink:#F2F2ED; --muted:#9a9a93; --accent:#D8FF3D;
+  --line:rgba(242,242,237,.14);
+  --disp:"Space Grotesk",sans-serif; --sans:"Inter",sans-serif; --mono:"JetBrains Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scrollbar-width:thin;scrollbar-color:#333 var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+body.no-webgl{background:radial-gradient(120% 90% at 70% 10%,#1a1d12 0%,var(--bg) 55%)}
+::selection{background:var(--accent);color:#0B0B0C}
+a{color:inherit;text-decoration:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;z-index:60;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  animation:grain 8s steps(10) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-2%)}80%{transform:translate(3%,3%)}}
+[data-cursor]{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--ink);z-index:99;pointer-events:none;mix-blend-mode:difference;transform:translate3d(-50%,-50%,0);display:flex;align-items:center;justify-content:center}
+[data-cursor] span{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:#0B0B0C;opacity:0;text-transform:uppercase;white-space:nowrap}
+@media (pointer:coarse),(prefers-reduced-motion:reduce){[data-cursor]{display:none}}
+.wrap{position:relative;z-index:2}
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px 4vw;mix-blend-mode:difference}
+.logo{font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:-.01em}
+.logo em{font-style:normal;color:var(--accent)}
+header nav{display:flex;gap:34px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+header nav a{opacity:.75} header nav a:hover{opacity:1;color:var(--accent)}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 4vw 7vh;position:relative}
+.hero .tag{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:26px;display:flex;align-items:center;gap:12px}
+.hero .tag::before{content:"";width:34px;height:1px;background:var(--accent)}
+h1{font-family:var(--disp);font-weight:700;font-size:clamp(44px,8.6vw,124px);line-height:.98;letter-spacing:-.025em;max-width:12ch}
+h1 .row{display:block;overflow:hidden}
+h1 .row>span{display:inline-block;will-change:transform}
+h1 .hl{color:var(--accent)}
+.hero .sub{margin-top:30px;max-width:46ch;font-size:16px;line-height:1.65;color:var(--muted)}
+.hero .cta{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:16px 28px;border:1px solid var(--line);border-radius:99px;display:inline-block;background:transparent}
+.btn.solid{background:var(--accent);color:#0B0B0C;border-color:var(--accent);font-weight:500}
+.hero .meta{position:absolute;right:4vw;bottom:7vh;text-align:right;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;line-height:2}
+.hero .meta b{color:var(--ink);font-weight:500}
+@media(max-width:760px){.hero .meta{display:none}header nav a:not(:last-child){display:none}}
+section.work{padding:16vh 4vw 10vh;position:relative}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:22px;margin-bottom:8vh}
+.sec-head .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.sec-head h2{font-family:var(--disp);font-weight:700;font-size:clamp(30px,4.4vw,58px);letter-spacing:-.02em}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:760px){.tiles{grid-template-columns:1fr}}
+.tile{position:relative;border:1px solid var(--line);border-radius:18px;padding:34px 30px 30px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:rgba(11,11,12,.55);backdrop-filter:blur(2px)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(216,255,61,.13) 48%,transparent 62%);transform:translateX(-110%);transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.tile:hover::after{transform:translateX(110%)}
+.tile .num{font-family:var(--disp);font-weight:700;font-size:88px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(242,242,237,.35)}
+.tile:hover .num{-webkit-text-stroke-color:var(--accent)}
+.tile h3{font-family:var(--disp);font-weight:700;font-size:clamp(24px,2.6vw,36px);letter-spacing:-.015em;margin-top:18px}
+.tile p{color:var(--muted);font-size:14px;line-height:1.6;margin-top:8px;max-width:38ch}
+.tile .tags{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-top:20px}
+.tile .arr{position:absolute;top:30px;right:30px;font-size:22px;color:var(--muted);transition:.45s cubic-bezier(.22,1,.36,1)}
+.tile:hover .arr{color:var(--accent);transform:translate(4px,-4px)}
+footer{border-top:1px solid var(--line);padding:34px 4vw 44px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+footer b{color:var(--accent);font-weight:500}
+html.has-motion [data-reveal]{visibility:hidden}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div data-cursor aria-hidden="true"><span data-cursor-label></span></div>
+
+<header>
+  <a class="logo" href="#">Mind<em>Curator</em></a>
+  <nav><a href="#work">Work</a><a href="#work">Studio</a><a href="#work" data-magnetic>Start a project ↗</a></nav>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <p class="tag" data-reveal="fade-up">MindCurator Studio — Hyderabad, India</p>
+    <h1 aria-label="We build websites that feel like films.">
+      <span class="row"><span>We build websites</span></span>
+      <span class="row"><span>that feel like <span class="hl">films.</span></span></span>
+    </h1>
+    <p class="sub" data-reveal="fade-up">A web design studio for businesses that refuse to look ordinary. Every site is engineered — WebGL, motion and story — not assembled from a template.</p>
+    <div class="cta" data-reveal="fade-up">
+      <a class="btn solid" href="#work" data-magnetic>See the work</a>
+      <a class="btn" href="#work" data-magnetic>Start a project</a>
+    </div>
+    <div class="meta"><b>WebGL · Motion · 3D</b><br>Est. 2026<br>Scroll ↓</div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="sec-head">
+      <span class="lbl">01 — Selected work</span>
+      <h2 data-reveal="fade-up">Recent builds</h2>
+    </div>
+    <div class="tiles" data-reveal-group>
+      <a class="tile" href="#work" data-reveal-item data-cursor-label="View">
+        <span class="arr">↗</span>
+        <div><div class="num">01</div><h3>MindCurator Prestige</h3><p>Our own studio flagship — a pinned-scroll cinematic site with film crossfades per service.</p></div>
+        <div class="tags">Studio site · Scroll cinema</div>
+      </a>
+      <a class="tile" href="#work" data-reveal-item data-cursor-label="View">
+        <span class="arr">↗</span>
+        <div><div class="num">02</div><h3>Iris Tattoos, Sainikpuri</h3><p>Tattoo studio site with a WebGL fluid-veil hero — brush the grey away to reveal colour.</p></div>
+        <div class="tags">WebGL veil · Interactive hero</div>
+      </a>
+      <a class="tile" href="#work" data-reveal-item data-cursor-label="View">
+        <span class="arr">↗</span>
+        <div><div class="num">03</div><h3>A1 Fitness, ECIL</h3><p>A gym site built as integrated compositions — the athlete crosses the headline itself.</p></div>
+        <div class="tags">Asset-first · Motion system</div>
+      </a>
+      <a class="tile" href="#work" data-reveal-item data-cursor-label="View">
+        <span class="arr">↗</span>
+        <div><div class="num">04</div><h3>Men of Honor, Florida</h3><p>Barbershop site for DeLand, USA — editorial layout, Lenis + GSAP throughout.</p></div>
+        <div class="tags">Editorial · International client</div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span><b>Sample</b> — hero + work only</span>
+    <span>Full site on approval</span>
+    <span>© 2026 MindCurator Studio</span>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }</script>
+<script>
+/* ===== Motion system — Ultimate Set §6.1 (cinematic-gsap-lenis) ===== */
+gsap.registerPlugin(ScrollTrigger);
+gsap.defaults({ ease: "power3.out", duration: 0.85 });
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const coarse = window.matchMedia("(pointer: coarse)").matches;
+window.__scrollP = 0; // shared with the WebGL engine
+
+let lenis = null;
+if (!reduceMotion && window.Lenis) {
+  lenis = new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.95, anchors: true });
+  lenis.on("scroll", (e) => {
+    ScrollTrigger.update();
+    const max = document.documentElement.scrollHeight - innerHeight;
+    window.__scrollP = max > 0 ? e.scroll / max : 0;
+  });
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+} else {
+  addEventListener("scroll", () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    window.__scrollP = max > 0 ? scrollY / max : 0;
+  }, { passive: true });
+}
+
+document.documentElement.classList.add("has-motion");
+if (reduceMotion) {
+  gsap.set("[data-reveal]", { autoAlpha: 1, clearProps: "all" });
+} else {
+  /* hero line-mask reveal: media/field is already live, lines second, copy third, CTA last */
+  gsap.fromTo("h1 .row > span", { yPercent: 110 }, { yPercent: 0, duration: 1.15, ease: "power4.out", stagger: 0.12, delay: 0.15 });
+  gsap.utils.toArray("[data-reveal]").forEach((el) => {
+    gsap.fromTo(el, { y: 32, autoAlpha: 0 }, {
+      y: 0, autoAlpha: 1, duration: 0.95, ease: "power4.out",
+      delay: el.closest(".hero") ? 0.55 : 0,
+      scrollTrigger: { trigger: el, start: "top 88%", once: true }
+    });
+  });
+  gsap.utils.toArray("[data-reveal-group]").forEach((group) => {
+    gsap.fromTo(group.querySelectorAll("[data-reveal-item]"),
+      { y: 40, autoAlpha: 0 }, {
+        y: 0, autoAlpha: 1, duration: 0.95, ease: "power4.out", stagger: 0.09,
+        scrollTrigger: { trigger: group, start: "top 82%", once: true }
+      });
+  });
+  /* tiles: gentle continuous parallax, alternating direction */
+  gsap.utils.toArray(".tile").forEach((tile, i) => {
+    gsap.to(tile, { y: i % 2 ? -18 : 18, ease: "none",
+      scrollTrigger: { trigger: tile, start: "top bottom", end: "bottom top", scrub: 1.2 } });
+  });
+  /* magnetic */
+  if (!coarse) gsap.utils.toArray("[data-magnetic]").forEach((el) => {
+    const xTo = gsap.quickTo(el, "x", { duration: 0.45, ease: "power3.out" });
+    const yTo = gsap.quickTo(el, "y", { duration: 0.45, ease: "power3.out" });
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      xTo((e.clientX - r.left - r.width / 2) * 0.25);
+      yTo((e.clientY - r.top - r.height / 2) * 0.25);
+    });
+    el.addEventListener("pointerleave", () => { xTo(0); yTo(0); });
+  });
+  /* custom cursor with labels */
+  if (!coarse) {
+    const cur = document.querySelector("[data-cursor]");
+    const lab = cur.querySelector("[data-cursor-label]");
+    const cx = gsap.quickTo(cur, "x", { duration: 0.35, ease: "power3.out" });
+    const cy = gsap.quickTo(cur, "y", { duration: 0.35, ease: "power3.out" });
+    addEventListener("pointermove", (e) => { cx(e.clientX); cy(e.clientY); });
+    document.querySelectorAll("[data-cursor-label]").forEach((t) => {
+      if (cur.contains(t)) return;
+      t.addEventListener("pointerenter", () => { lab.textContent = t.dataset.cursorLabel; gsap.to(cur, { scale: 3.4, duration: 0.35 }); gsap.to(lab, { opacity: 1, duration: 0.2 }); });
+      t.addEventListener("pointerleave", () => { lab.textContent = ""; gsap.to(cur, { scale: 1, duration: 0.35 }); gsap.to(lab, { opacity: 0, duration: 0.2 }); });
+    });
+  }
+}
+addEventListener("load", () => ScrollTrigger.refresh());
+</script>
+
+<script type="module">
+/* ===== WebGL ENGINE — proper engine code (Ultimate Set §6) =====
+   One renderer, one scene, two systems driven by a single scroll timeline:
+   1) a fullscreen domain-warped fbm fragment field (the "atmosphere")
+   2) a GPU flow-field particle system (positions computed in the vertex
+      shader from a procedural noise texture — no per-frame CPU work)
+   Uniform contract: uTime, uScroll (0..1 page progress), uMouse (lerped). */
+import * as THREE from "three";
+
+const canvas = document.getElementById("gl");
+const isMobile = matchMedia("(max-width: 768px)").matches;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, powerPreference: "high-performance" });
+} catch (e) {
+  document.body.classList.add("no-webgl");
+  throw e;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio, isMobile ? 1.5 : 2));
+renderer.setSize(innerWidth, innerHeight);
+
+const scene = new THREE.Scene();
+const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+/* ---- shared uniforms ---- */
+const U = {
+  uTime:   { value: 0 },
+  uScroll: { value: 0 },
+  uMouse:  { value: new THREE.Vector2(0.72, 0.78) },
+  uRes:    { value: new THREE.Vector2(innerWidth, innerHeight) }
+};
+
+/* ---- system 1: domain-warped fbm field ---- */
+const fieldMat = new THREE.ShaderMaterial({
+  uniforms: U,
+  depthWrite: false,
+  vertexShader: /* glsl */`
+    varying vec2 vUv;
+    void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+  fragmentShader: /* glsl */`
+    precision highp float;
+    varying vec2 vUv;
+    uniform float uTime, uScroll;
+    uniform vec2 uMouse, uRes;
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+    float noise(vec2 p){
+      vec2 i = floor(p), f = fract(p);
+      vec2 u = f * f * (3.0 - 2.0 * f);
+      return mix(mix(hash(i), hash(i + vec2(1,0)), u.x),
+                 mix(hash(i + vec2(0,1)), hash(i + vec2(1,1)), u.x), u.y);
+    }
+    float fbm(vec2 p){
+      float v = 0.0, a = 0.5;
+      mat2 m = mat2(1.6, 1.2, -1.2, 1.6);
+      for(int i = 0; i < 5; i++){ v += a * noise(p); p = m * p; a *= 0.5; }
+      return v;
+    }
+    void main(){
+      vec2 uv = vUv;
+      vec2 p = uv * vec2(uRes.x / uRes.y, 1.0) * 2.4;
+      float t = uTime * 0.045;
+      /* domain warp: noise fed by noise — the engine's signature move */
+      vec2 q = vec2(fbm(p + t), fbm(p + vec2(5.2, 1.3) - t));
+      vec2 r = vec2(fbm(p + 3.0 * q + vec2(1.7, 9.2) + 0.15 * t),
+                    fbm(p + 3.0 * q + vec2(8.3, 2.8) - 0.12 * t));
+      float f = fbm(p + 3.5 * r);
+      vec3 base = vec3(0.043, 0.043, 0.047);            /* near-black field */
+      vec3 deep = vec3(0.075, 0.085, 0.055);
+      vec3 acc  = vec3(0.847, 1.0, 0.239);              /* the one accent */
+      vec3 col = mix(base, deep, clamp(f * 1.6, 0.0, 1.0));
+      col = mix(col, acc * 0.55, clamp(length(q) * 0.32, 0.0, 1.0) * smoothstep(0.45, 0.95, f));
+      /* mouse glow: the field answers the hand */
+      float d = distance(uv * vec2(uRes.x / uRes.y, 1.0), uMouse * vec2(uRes.x / uRes.y, 1.0));
+      col += acc * 0.16 * smoothstep(0.55, 0.0, d);
+      /* scroll: the field cools and thins as the page descends */
+      col = mix(col, base, uScroll * 0.45);
+      /* vignette */
+      col *= 1.0 - 0.42 * pow(distance(uv, vec2(0.5, 0.46)), 1.7);
+      gl_FragColor = vec4(col, 1.0);
+    }`
+});
+scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), fieldMat));
+
+/* ---- system 2: GPU flow-field particles ---- */
+/* procedural noise texture, generated once — sampled in the VERTEX shader */
+function makeNoiseTexture(size = 256) {
+  const data = new Uint8Array(size * size * 4);
+  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 255;
+  const tex = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.magFilter = tex.minFilter = THREE.LinearFilter;
+  tex.needsUpdate = true;
+  return tex;
+}
+const COUNT = isMobile ? 3200 : 9000;
+const pGeo = new THREE.BufferGeometry();
+{
+  const pos = new Float32Array(COUNT * 3);
+  const seed = new Float32Array(COUNT);
+  for (let i = 0; i < COUNT; i++) {
+    pos[i * 3] = (Math.random() * 2 - 1) * 1.25;
+    pos[i * 3 + 1] = (Math.random() * 2 - 1) * 1.25;
+    pos[i * 3 + 2] = 0;
+    seed[i] = Math.random();
+  }
+  pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  pGeo.setAttribute("aSeed", new THREE.BufferAttribute(seed, 1));
+}
+const pMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: { ...U, uNoise: { value: makeNoiseTexture() } },
+  vertexShader: /* glsl */`
+    attribute float aSeed;
+    uniform float uTime, uScroll, uPixelRatio;
+    uniform sampler2D uNoise;
+    varying float vMix;
+    void main(){
+      vec2 uv = position.xy * 0.32 + 0.5;
+      /* flow field: two noise channels steer each particle */
+      vec4 n = texture2D(uNoise, uv * 0.6 + vec2(uTime * 0.008, uTime * 0.005));
+      vec4 n2 = texture2D(uNoise, uv * 1.7 - vec2(uTime * 0.011, 0.0));
+      vec2 flow = (vec2(n.r, n.g) - 0.5) * 0.55 + (vec2(n2.b, n2.a) - 0.5) * 0.22;
+      vec2 p = position.xy + flow * (0.55 + aSeed * 0.8);
+      p.y += sin(uTime * 0.22 + aSeed * 40.0) * 0.012;
+      vMix = n.r;
+      vec4 mv = modelViewMatrix * vec4(p, 0.0, 1.0);
+      gl_Position = projectionMatrix * mv;
+      float size = (1.1 + aSeed * 2.3) * (1.0 - uScroll * 0.35);
+      gl_PointSize = size * uPixelRatio;
+    }`,
+  fragmentShader: /* glsl */`
+    precision highp float;
+    varying float vMix;
+    uniform float uScroll;
+    void main(){
+      float d = distance(gl_PointCoord, vec2(0.5));
+      float a = smoothstep(0.5, 0.05, d) * 0.5;
+      vec3 col = mix(vec3(0.85, 0.85, 0.8), vec3(0.847, 1.0, 0.239), step(0.72, vMix));
+      gl_FragColor = vec4(col, a * (1.0 - uScroll * 0.4));
+    }`
+});
+pMat.uniforms.uPixelRatio = { value: Math.min(devicePixelRatio, isMobile ? 1.5 : 2) };
+const points = new THREE.Points(pGeo, pMat);
+points.frustumCulled = false;
+scene.add(points);
+
+/* ---- engine loop: ONE ticker, shared with Lenis (never two RAF loops) ---- */
+const mouseTarget = new THREE.Vector2(0.72, 0.78);
+addEventListener("pointermove", (e) => {
+  mouseTarget.set(e.clientX / innerWidth, 1 - e.clientY / innerHeight);
+});
+let heroVisible = true;
+new IntersectionObserver(([en]) => heroVisible = en.isIntersecting, { threshold: 0 })
+  .observe(document.querySelector(".hero"));
+let running = true;
+document.addEventListener("visibilitychange", () => running = !document.hidden);
+
+const clock = new THREE.Clock();
+function frame() {
+  U.uTime.value = clock.getElapsedTime();
+  U.uScroll.value += ((window.__scrollP || 0) - U.uScroll.value) * 0.06;
+  U.uMouse.value.lerp(mouseTarget, 0.045);
+  renderer.render(scene, camera);
+}
+if (reduceMotion) {
+  U.uTime.value = 8.0; /* one still frame, composed */
+  renderer.render(scene, camera);
+} else if (window.gsap) {
+  gsap.ticker.add(() => { if (running && heroVisible) frame(); });
+} else {
+  (function loop(){ if (running && heroVisible) frame(); requestAnimationFrame(loop); })();
+}
+addEventListener("resize", () => {
+  renderer.setSize(innerWidth, innerHeight);
+  U.uRes.value.set(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>
